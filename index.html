@@ -1,0 +1,2192 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="成都元旦行">
+<meta name="theme-color" content="#C83E2B">
+<title>成都元旦 4天3晚 · 情侣手账行程单</title>
+<style>
+  :root {
+    --bg: #FBF7F2;
+    --card: #FFFFFF;
+    --card-soft: #F5EEE5;
+    --ink: #221F1D;
+    --ink-soft: #665E58;
+    --ink-muted: #988F87;
+    --red: #C83E2B;
+    --red-soft: #FBE9E5;
+    --green: #2A6F5B;
+    --green-soft: #E5F1ED;
+    --gold: #D98A2B;
+    --gold-soft: #FCF2E3;
+    --line: #EAE0D5;
+    --shadow: 0 4px 16px rgba(34, 31, 29, 0.06);
+    --radius: 16px;
+    --radius-sm: 10px;
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #EFE7DD;
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+    overflow-x: hidden;
+  }
+
+  .app {
+    width: 100%;
+    max-width: 560px;
+    min-height: 100vh;
+    margin: 0 auto;
+    background: var(--bg);
+    position: relative;
+    padding-bottom: calc(82px + var(--safe-bottom));
+    box-shadow: 0 0 36px rgba(34, 31, 29, 0.08);
+  }
+
+  /* Header */
+  .hero {
+    background: linear-gradient(145deg, #C83E2B 0%, #A93020 65%, #8E281B 100%);
+    color: #FFFDF9;
+    padding: calc(18px + var(--safe-top)) 16px 18px;
+    border-bottom-left-radius: 22px;
+    border-bottom-right-radius: 22px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::after {
+    content: "";
+    position: absolute;
+    right: -36px;
+    top: -36px;
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.08);
+    pointer-events: none;
+  }
+
+  .hero-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: rgba(255, 255, 255, 0.18);
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    margin-bottom: 6px;
+  }
+
+  .hero h1 {
+    margin: 0;
+    font-size: 21px;
+    font-weight: 800;
+    line-height: 1.28;
+    letter-spacing: 0.2px;
+  }
+
+  .hero-sub {
+    margin: 4px 0 0;
+    font-size: 12px;
+    opacity: 0.88;
+  }
+
+  .share-btn {
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    background: rgba(255, 255, 255, 0.16);
+    color: #fff;
+    padding: 8px 11px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    backdrop-filter: blur(4px);
+    flex-shrink: 0;
+  }
+
+  .share-btn:active {
+    background: rgba(255, 255, 255, 0.28);
+    transform: scale(0.97);
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 14px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .stat-box {
+    background: rgba(255, 255, 255, 0.14);
+    border-radius: 12px;
+    padding: 9px 10px;
+    text-align: center;
+  }
+
+  .stat-val {
+    font-size: 16px;
+    font-weight: 800;
+    line-height: 1.2;
+  }
+
+  .stat-lbl {
+    font-size: 11px;
+    opacity: 0.86;
+    margin-top: 2px;
+  }
+
+  .hero-progress {
+    margin-top: 12px;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.24);
+    border-radius: 999px;
+    overflow: hidden;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-progress-fill {
+    height: 100%;
+    background: #FFE2B0;
+    border-radius: 999px;
+    width: 0%;
+    transition: width 0.3s ease;
+  }
+
+  /* Alert banner */
+  .urgent-banner {
+    margin: 12px 14px 0;
+    background: var(--gold-soft);
+    border: 1px solid #F0D4A8;
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-size: 12.5px;
+    color: #6B4310;
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+  }
+
+  .urgent-banner strong {
+    color: #8A4F07;
+  }
+
+  /* Main content & panes */
+  .main {
+    padding: 12px 14px 16px;
+  }
+
+  .pane {
+    display: none;
+    animation: fadeIn 0.2s ease;
+  }
+
+  .pane.active {
+    display: block;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Pill scroller */
+  .pill-row {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 2px 2px 8px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .pill-row::-webkit-scrollbar {
+    display: none;
+  }
+
+  .pill {
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--ink-soft);
+    padding: 8px 13px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    min-height: 38px;
+    flex-shrink: 0;
+    transition: all 0.15s ease;
+  }
+
+  .pill.active {
+    background: var(--red);
+    color: #fff;
+    border-color: var(--red);
+    box-shadow: 0 3px 10px rgba(200, 62, 43, 0.24);
+  }
+
+  .pill.green.active {
+    background: var(--green);
+    border-color: var(--green);
+    box-shadow: 0 3px 10px rgba(42, 111, 91, 0.24);
+  }
+
+  /* Day header card */
+  .day-banner {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 13px 14px;
+    margin: 4px 0 12px;
+    box-shadow: var(--shadow);
+    border-left: 4px solid var(--red);
+  }
+
+  .day-banner h2 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+
+  .day-banner p {
+    margin: 4px 0 0;
+    font-size: 12.5px;
+    color: var(--ink-soft);
+  }
+
+  .day-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+  }
+
+  /* Tags */
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    background: var(--card-soft);
+    color: var(--ink-soft);
+  }
+
+  .tag.red { background: var(--red-soft); color: var(--red); }
+  .tag.green { background: var(--green-soft); color: var(--green); }
+  .tag.gold { background: var(--gold-soft); color: #9A5C0C; }
+
+  /* Timeline Cards */
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .step-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 13px 13px 13px 12px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--line);
+    display: flex;
+    gap: 11px;
+    align-items: flex-start;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    position: relative;
+  }
+
+  .step-card:active {
+    transform: scale(0.99);
+  }
+
+  .step-card.done {
+    background: #F6F4F0;
+    border-color: #DCD3C8;
+    opacity: 0.78;
+  }
+
+  .step-card.done .step-title {
+    text-decoration: line-through;
+    color: var(--ink-muted);
+  }
+
+  .check-btn {
+    width: 26px;
+    height: 26px;
+    min-width: 26px;
+    border-radius: 50%;
+    border: 2px solid #D1C4B6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 2px;
+    background: #fff;
+    transition: all 0.16s ease;
+  }
+
+  .step-card.done .check-btn,
+  .food-card.done .check-btn,
+  .check-row.done .check-btn {
+    background: var(--green);
+    border-color: var(--green);
+    color: #fff;
+  }
+
+  .check-btn svg {
+    width: 15px;
+    height: 15px;
+    opacity: 0;
+    transform: scale(0.6);
+    transition: all 0.15s ease;
+  }
+
+  .step-card.done .check-btn svg,
+  .food-card.done .check-btn svg,
+  .check-row.done .check-btn svg {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .step-body {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .step-time-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 3px;
+  }
+
+  .step-time {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--red);
+  }
+
+  .step-cost {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--green);
+    background: var(--green-soft);
+    padding: 1px 7px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .step-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.35;
+  }
+
+  .step-metro {
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin-top: 4px;
+    display: flex;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .step-tip {
+    margin-top: 6px;
+    font-size: 12.5px;
+    color: #544C46;
+    background: var(--card-soft);
+    padding: 7px 9px;
+    border-radius: 9px;
+    line-height: 1.48;
+  }
+
+  .step-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 7px;
+  }
+
+  /* Food Filter & Cards */
+  .filter-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink-soft);
+    margin: 4px 0 4px 2px;
+  }
+
+  .food-summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin: 4px 2px 10px;
+  }
+
+  .food-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .food-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 12px;
+    box-shadow: var(--shadow);
+    display: flex;
+    gap: 11px;
+    align-items: flex-start;
+    cursor: pointer;
+    transition: all 0.16s ease;
+  }
+
+  .food-card.done {
+    background: #F6F4F0;
+    opacity: 0.78;
+  }
+
+  .food-card.done .food-name {
+    text-decoration: line-through;
+    color: var(--ink-muted);
+  }
+
+  .food-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .food-name {
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .food-price {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--red);
+    white-space: nowrap;
+  }
+
+  .food-desc {
+    margin-top: 4px;
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    line-height: 1.45;
+  }
+
+  .food-tags {
+    margin-top: 6px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+
+  /* Info / Stay Cards */
+  .section-title {
+    font-size: 15px;
+    font-weight: 800;
+    margin: 14px 2px 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--ink);
+  }
+
+  .section-title:first-child {
+    margin-top: 2px;
+  }
+
+  .stay-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 14px;
+    margin-bottom: 10px;
+    box-shadow: var(--shadow);
+  }
+
+  .stay-card.recommend {
+    border-color: #E2A9A1;
+    border-width: 1.5px;
+  }
+
+  .stay-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .stay-name {
+    font-size: 15.5px;
+    font-weight: 800;
+  }
+
+  .stay-price {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--red);
+    background: var(--red-soft);
+    padding: 2px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .stay-line {
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    margin-top: 6px;
+    line-height: 1.48;
+  }
+
+  .stay-line strong {
+    color: var(--ink);
+  }
+
+  /* Checklist */
+  .check-group {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin-bottom: 12px;
+    box-shadow: var(--shadow);
+  }
+
+  .check-group-title {
+    background: var(--card-soft);
+    padding: 9px 13px;
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--ink);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .check-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 11px 13px;
+    border-top: 1px solid #F1EAE1;
+    cursor: pointer;
+    min-height: 46px;
+  }
+
+  .check-row:active {
+    background: #FAF6F1;
+  }
+
+  .check-row.done .check-text {
+    text-decoration: line-through;
+    color: var(--ink-muted);
+  }
+
+  .check-text {
+    font-size: 13.5px;
+    line-height: 1.42;
+    color: var(--ink);
+  }
+
+  .check-sub {
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin-top: 2px;
+  }
+
+  .pitfall-card {
+    background: #FFF6F4;
+    border: 1px solid #F0CFC8;
+    border-radius: var(--radius);
+    padding: 12px 13px;
+    margin-bottom: 12px;
+  }
+
+  .pitfall-item {
+    font-size: 12.8px;
+    line-height: 1.5;
+    padding: 6px 0;
+    border-bottom: 1px dashed #EED1CB;
+    color: #4D221C;
+  }
+
+  .pitfall-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  /* Sync box */
+  .sync-box {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 13px;
+    box-shadow: var(--shadow);
+  }
+
+  .sync-box p {
+    margin: 4px 0 10px;
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+
+  .btn-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    border: none;
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    flex: 1;
+    transition: transform 0.12s ease, opacity 0.12s ease;
+  }
+
+  .btn:active { transform: scale(0.97); }
+  .btn-primary { background: var(--red); color: #fff; }
+  .btn-green { background: var(--green); color: #fff; }
+  .btn-outline { background: var(--card-soft); color: var(--ink); border: 1px solid var(--line); }
+  .btn-danger { background: #FBE9E5; color: var(--red); border: 1px solid #F0CBC3; }
+
+  .sync-textarea {
+    width: 100%;
+    min-height: 68px;
+    margin-top: 8px;
+    padding: 9px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    font-size: 12px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    background: #FCFAF7;
+    color: var(--ink);
+    resize: vertical;
+  }
+
+  /* Budget tab */
+  .budget-hero {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 15px;
+    box-shadow: var(--shadow);
+    margin-bottom: 12px;
+  }
+
+  .budget-nums {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .budget-num-box {
+    background: var(--card-soft);
+    border-radius: 12px;
+    padding: 10px;
+    text-align: center;
+  }
+
+  .budget-big {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+
+  .budget-big.ok { color: var(--green); }
+  .budget-big.warn { color: var(--gold); }
+  .budget-big.over { color: var(--red); }
+
+  .budget-cap {
+    font-size: 11.5px;
+    color: var(--ink-soft);
+    margin-top: 2px;
+  }
+
+  .meter {
+    height: 10px;
+    background: #EAE1D6;
+    border-radius: 999px;
+    overflow: hidden;
+    margin: 8px 0 6px;
+  }
+
+  .meter-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: var(--green);
+    width: 0%;
+    transition: width 0.25s ease, background 0.25s ease;
+  }
+
+  .budget-status {
+    font-size: 12px;
+    color: var(--ink-soft);
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .plan-toggle {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .plan-btn {
+    border: 1px solid var(--line);
+    background: var(--card);
+    border-radius: 12px;
+    padding: 10px;
+    text-align: center;
+    cursor: pointer;
+    min-height: 54px;
+  }
+
+  .plan-btn.active {
+    border-color: var(--red);
+    background: var(--red-soft);
+  }
+
+  .plan-btn strong {
+    display: block;
+    font-size: 13.5px;
+    color: var(--ink);
+  }
+
+  .plan-btn span {
+    font-size: 11.5px;
+    color: var(--ink-soft);
+  }
+
+  .ref-table {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin-bottom: 12px;
+    box-shadow: var(--shadow);
+  }
+
+  .ref-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 9px 13px;
+    font-size: 13px;
+    border-top: 1px solid #F1EAE1;
+  }
+
+  .ref-row:first-child { border-top: none; }
+  .ref-row.total { background: var(--card-soft); font-weight: 800; }
+
+  /* Expense Form */
+  .form-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 13px;
+    box-shadow: var(--shadow);
+    margin-bottom: 12px;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  .field {
+    width: 100%;
+    min-height: 42px;
+    padding: 8px 10px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: #FCFAF7;
+    color: var(--ink);
+    font-size: 14px;
+    outline: none;
+  }
+
+  .field:focus {
+    border-color: var(--red);
+    background: #fff;
+  }
+
+  .expense-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .expense-item {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 10px 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .expense-info { min-width: 0; flex: 1; }
+  .expense-title { font-size: 13.5px; font-weight: 700; word-break: break-word; }
+  .expense-meta { font-size: 11.5px; color: var(--ink-soft); margin-top: 2px; }
+
+  .expense-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .expense-amt {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--red);
+  }
+
+  .del-btn {
+    border: none;
+    background: var(--card-soft);
+    color: var(--ink-soft);
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+    line-height: 1;
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 20px 12px;
+    color: var(--ink-muted);
+    font-size: 13px;
+    background: var(--card);
+    border: 1px dashed var(--line);
+    border-radius: var(--radius);
+  }
+
+  /* Bottom Tab Bar */
+  .tabbar {
+    position: fixed;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 0;
+    width: 100%;
+    max-width: 560px;
+    background: rgba(255, 252, 248, 0.96);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    padding: 6px 4px calc(6px + var(--safe-bottom));
+    z-index: 50;
+  }
+
+  .tab-btn {
+    border: none;
+    background: transparent;
+    color: var(--ink-muted);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    padding: 4px 2px;
+    min-height: 50px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    border-radius: 10px;
+  }
+
+  .tab-btn svg {
+    width: 21px;
+    height: 21px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .tab-btn.active {
+    color: var(--red);
+    background: rgba(200, 62, 43, 0.06);
+  }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(78px + var(--safe-bottom));
+    transform: translateX(-50%) translateY(16px);
+    background: rgba(34, 31, 29, 0.92);
+    color: #fff;
+    padding: 10px 16px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.22s ease;
+    z-index: 100;
+    max-width: 90%;
+    text-align: center;
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  .note-footer {
+    text-align: center;
+    font-size: 11.5px;
+    color: var(--ink-muted);
+    padding: 14px 8px 6px;
+  }
+
+  .info-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 13px;
+    margin-bottom: 10px;
+    box-shadow: var(--shadow);
+    font-size: 12.8px;
+    color: var(--ink-soft);
+    line-height: 1.55;
+  }
+
+  .info-card strong {
+    color: var(--ink);
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- 顶部看板 -->
+  <header class="hero">
+    <div class="hero-top">
+      <div>
+        <div class="hero-badge">🐼 2027 元旦跨年 · 双人手账版</div>
+        <h1>成都 4天3晚吃货拍照行</h1>
+        <p class="hero-sub">12/31 周四 — 1/3 周日 · 3°C–10°C 湿冷 · 人均 ¥800–¥1,500</p>
+      </div>
+      <button class="share-btn" id="copySummaryBtn" type="button" aria-label="复制微信精简版">
+        <span>复制发微信</span>
+      </button>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-box">
+        <div class="stat-val" id="statSteps">0/0</div>
+        <div class="stat-lbl">行程打卡</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val" id="statFoods">0/0</div>
+        <div class="stat-lbl">美食解锁</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val" id="statPerPerson">¥0</div>
+        <div class="stat-lbl">人均已花</div>
+      </div>
+    </div>
+
+    <div class="hero-progress" aria-label="总体行程进度">
+      <div class="hero-progress-fill" id="heroProgressFill"></div>
+    </div>
+  </header>
+
+  <div class="urgent-banner">
+    <span>🔥</span>
+    <div><strong>今日必办（12/29）：</strong>先去微信「成都大熊猫繁育研究基地」抢 1/1 上午票（08:00–12:00）；同时锁 3 晚可免费取消的地铁沿线酒店。</div>
+  </div>
+
+  <!-- 主内容区 -->
+  <main class="main">
+    <!-- Tab 1: 行程 -->
+    <section class="pane active" id="pane-itinerary">
+      <div class="pill-row" id="dayTabs"></div>
+      <div id="dayBannerContainer"></div>
+      <div class="timeline" id="timelineContainer"></div>
+      <div class="note-footer">点击卡片打勾记录「已打卡」，进度自动保存。<br>苹果 Safari 点底部「分享 → 添加到主屏幕」，秒变桌面旅行 App</div>
+    </section>
+
+    <!-- Tab 2: 美食 -->
+    <section class="pane" id="pane-food">
+      <div class="filter-label">按片区筛选</div>
+      <div class="pill-row" id="areaFilters"></div>
+      <div class="filter-label">按辣度筛选</div>
+      <div class="pill-row" id="spiceFilters"></div>
+      <div class="food-summary">
+        <span id="foodCountText">共 0 道推荐</span>
+        <span>每日建议：1 顿重辣 + 1 顿鲜香回血</span>
+      </div>
+      <div class="food-list" id="foodContainer"></div>
+    </section>
+
+    <!-- Tab 3: 住宿 -->
+    <section class="pane" id="pane-stay">
+      <div class="section-title">🏨 3 大高性价比地铁片区对比</div>
+      <div id="stayAreasContainer"></div>
+
+      <div class="section-title">✅ 5 步订房自检清单</div>
+      <div class="check-group" id="stayChecklistContainer"></div>
+
+      <div class="info-card">
+        <strong>进出城地铁速查：</strong><br>
+        • <strong>双流机场</strong>：10/19 号线换乘，至市区约 35–45 分钟。<br>
+        • <strong>天府机场</strong>：18 号线快车，至市中心约 45–55 分钟（返程预留 2.5–3h）。<br>
+        • <strong>成都东站</strong>：2/7 号线直达各片区，约 20–30 分钟。
+      </div>
+    </section>
+
+    <!-- Tab 4: 清单 -->
+    <section class="pane" id="pane-checklist">
+      <div id="checklistGroupsContainer"></div>
+
+      <div class="section-title">⚠️ 元旦 7 条避坑红线</div>
+      <div class="pitfall-card" id="pitfallContainer"></div>
+
+      <div class="section-title">💌 情侣进度同步码（微信互传）</div>
+      <div class="sync-box">
+        <p>本地离线打开时，两人进度各自存手机。点击「生成同步码」发微信给对方，对方粘贴进来点「导入」即可一键同步打卡与记账！</p>
+        <div class="btn-row">
+          <button class="btn btn-green" id="exportCodeBtn" type="button">生成并复制同步码</button>
+          <button class="btn btn-outline" id="importCodeBtn" type="button">导入粘贴的同步码</button>
+        </div>
+        <textarea class="sync-textarea" id="syncTextarea" placeholder="在这里粘贴对方发来的同步码，或点击上方生成..."></textarea>
+        <div class="btn-row" style="margin-top:8px;">
+          <button class="btn btn-danger" id="resetAllBtn" type="button">重置全部本地记录</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 5: 记账 -->
+    <section class="pane" id="pane-budget">
+      <div class="budget-hero">
+        <div class="budget-nums">
+          <div class="budget-num-box">
+            <div class="budget-big" id="budgetTotalVal">¥0</div>
+            <div class="budget-cap">双人已记总花费</div>
+          </div>
+          <div class="budget-num-box">
+            <div class="budget-big ok" id="budgetPerVal">¥0</div>
+            <div class="budget-cap">人均花费（目标 ¥800–1500）</div>
+          </div>
+        </div>
+        <div class="meter">
+          <div class="meter-fill" id="budgetMeterFill"></div>
+        </div>
+        <div class="budget-status">
+          <span id="budgetStatusText">当前在舒适区间</span>
+          <span>上限 ¥1,500/人</span>
+        </div>
+      </div>
+
+      <div class="section-title">📊 双档参考预算（不含往返大交通）</div>
+      <div class="plan-toggle">
+        <button class="plan-btn active" data-plan="compact" type="button">
+          <strong>紧凑高性价比版</strong>
+          <span>约 ¥950 / 人</span>
+        </button>
+        <button class="plan-btn" data-plan="comfort" type="button">
+          <strong>舒享吃货拍照版</strong>
+          <span>约 ¥1,400 / 人</span>
+        </button>
+      </div>
+      <div class="ref-table" id="refBudgetTable"></div>
+
+      <div class="section-title">➕ 添加一笔实际花销（填双人总额）</div>
+      <div class="form-card">
+        <div class="form-row">
+          <select class="field" id="expCategory" aria-label="消费分类">
+            <option value="住宿">住宿</option>
+            <option value="正餐">正餐</option>
+            <option value="小吃夜宵" selected>小吃夜宵</option>
+            <option value="市内交通">市内交通</option>
+            <option value="门票体验">门票体验</option>
+            <option value="伴手礼">伴手礼</option>
+            <option value="其他">其他</option>
+          </select>
+          <input class="field" id="expAmount" type="number" step="0.01" min="0" inputmode="decimal" placeholder="双人总金额 (¥)">
+        </div>
+        <div style="margin-bottom:8px;">
+          <input class="field" id="expNote" type="text" maxlength="40" placeholder="备注（例：望平街冒烤鸭 + 唯怡）">
+        </div>
+        <button class="btn btn-primary" id="addExpenseBtn" type="button" style="width:100%;">记一笔</button>
+      </div>
+
+      <div class="section-title">🧾 消费明细</div>
+      <div class="expense-list" id="expenseList"></div>
+    </section>
+  </main>
+
+  <!-- 底部固定导航 -->
+  <nav class="tabbar" aria-label="主导航">
+    <button class="tab-btn active" data-tab="itinerary" type="button">
+      <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      <span>行程</span>
+    </button>
+    <button class="tab-btn" data-tab="food" type="button">
+      <svg viewBox="0 0 24 24"><path d="M12 2C9 6 6 9 6 14a6 6 0 0 0 12 0c0-5-3-8-6-12z"/><path d="M12 22v-6"/></svg>
+      <span>美食</span>
+    </button>
+    <button class="tab-btn" data-tab="stay" type="button">
+      <svg viewBox="0 0 24 24"><path d="M3 10l9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      <span>住宿</span>
+    </button>
+    <button class="tab-btn" data-tab="checklist" type="button">
+      <svg viewBox="0 0 24 24"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      <span>清单</span>
+    </button>
+    <button class="tab-btn" data-tab="budget" type="button">
+      <svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+      <span>记账</span>
+    </button>
+  </nav>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  var STORAGE_KEY = 'chengdu_2027_ny_trip_v1';
+  var memoryFallback = null;
+
+  var CHECK_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
+
+  var DAYS = [
+    {
+      id: 'd1',
+      label: 'Day 1',
+      sub: '12/31 跨年',
+      title: 'Day 1 · 12月31日（周四）跨年抵达 & 倒数',
+      desc: '顺路串联：春熙路 → 太古里/大慈寺 → 望平街/香香巷 → 天府双塔或东郊记忆跨年。',
+      tags: ['潮流街拍', '滨河夜景', '跨年仪式感'],
+      steps: [
+        {
+          id: 'd1-1',
+          time: '12:00–13:30',
+          title: '抵达成都 & 酒店放行李',
+          metro: '地铁扫码用「成都地铁App」进城，轻装出门',
+          cost: '¥8/人',
+          tip: '带上身份证原件、充电宝和暖宝宝。若是 1/1–1/4 出行，把今晚跨年倒数改为双塔常规亮灯夜景即可。',
+          tags: [{ t: '行前准备', c: 'gold' }]
+        },
+        {
+          id: 'd1-2',
+          time: '13:30–14:30',
+          title: '第一顿开胃川菜 / 冒烤鸭',
+          metro: '春熙路周边居民巷（避开主街网红高价店）',
+          cost: '¥40–55/人',
+          tip: '推荐红油冒烤鸭配方便面和毛肚，第一顿先唤醒成都味蕾。',
+          tags: [{ t: '麻辣过瘾', c: 'red' }]
+        },
+        {
+          id: 'd1-3',
+          time: '14:30–16:00',
+          title: '春熙路 · IFS 爬墙熊猫 · 太古里/大慈寺',
+          metro: '地铁 2/3 号线「春熙路站」C/D口',
+          cost: '免费',
+          tip: 'IFS 7 楼露台排正面照约 15–30 分钟，地面广角仰拍熊猫屁股更快！太古里旁大慈寺红墙黄灯超适合情侣拍。',
+          tags: [{ t: '必拍机位', c: 'green' }]
+        },
+        {
+          id: 'd1-4',
+          time: '16:30–18:00',
+          title: '望平街 · 猛追湾滨河路 · 香香巷',
+          metro: '从太古里步行 15–20 分钟或骑共享单车',
+          cost: '¥25/人',
+          tip: '17:45 左右蓝调时刻河灯超美！香香巷窄巷霓虹非常适合拍复古胶片感情侣照。',
+          tags: [{ t: '必拍机位', c: 'green' }, { t: '下午茶', c: '' }]
+        },
+        {
+          id: 'd1-5',
+          time: '18:00–19:30',
+          title: '错峰重辣晚餐（盐帮菜/串串/跷脚牛肉）',
+          metro: '望平街附近或跨年地外围地铁站旁',
+          cost: '¥55–75/人',
+          tip: '跨年夜一定要早吃！19:00 后热门火锅普遍排队 2 小时以上，提前在手机上取号或备点巧克力热饮。',
+          tags: [{ t: '避坑提醒', c: 'gold' }]
+        },
+        {
+          id: 'd1-6',
+          time: '20:30–00:20',
+          title: '跨年二选一：天府双塔倒数 / 东郊记忆或酒馆',
+          metro: 'A线双塔：1号线金融城 / 5号线交子大道；B线东郊：8号线东郊记忆C口',
+          cost: '¥0–80/人',
+          tip: 'A线双塔 5.2 万㎡巨幕灯光秀+交子之环（完全免费！绝无收费内场票，警惕黄牛）。傍晚交管禁车别打车，地铁跨年夜通常延时 50–60 分钟，散场步行 10–15 分钟到稍远站上车。严禁烟花/氢气球/无人机。',
+          tags: [{ t: '高能跨年', c: 'red' }, { t: '防寒防坑', c: 'gold' }]
+        }
+      ]
+    },
+    {
+      id: 'd2',
+      label: 'Day 2',
+      sub: '1/1 熊猫',
+      title: 'Day 2 · 1月1日（周五）熊猫 + 东郊记忆 + 老火锅',
+      desc: '元旦假期彻底放松！安心看熊猫、扫街建设路、工业风潮拍、晚间暴风炫社区老火锅。',
+      tags: ['熊猫上午场', '情侣大片', '牛油老火锅'],
+      steps: [
+        {
+          id: 'd2-1',
+          time: '07:15–08:00',
+          title: '早起出发大熊猫繁育研究基地',
+          metro: '南门：3号线熊猫大道站转接驳车；西门：3号线军区总医院站B口转409路',
+          cost: '¥4–8/人',
+          tip: '冬季 08:00 开园，09:00–11:00 熊猫最活跃！务必带身份证原件直接刷证入园。',
+          tags: [{ t: '早起关键', c: 'gold' }]
+        },
+        {
+          id: 'd2-2',
+          time: '08:00–11:45',
+          title: '逛熊猫基地（双动线任选）',
+          metro: '门票 ¥55/人（园内观光车 ¥30 可选）',
+          cost: '¥55/人',
+          tip: '南门进（冲花花）：直奔 6 号别墅看和花和叶（节假日排队 1–3 小时要有心理准备）+ 太阳/月亮产房。西门进（人少舒适）：看小熊猫生态放养区、金丝猴馆、熊猫塔。',
+          tags: [{ t: '必去景点', c: 'red' }]
+        },
+        {
+          id: 'd2-3',
+          time: '12:00–13:45',
+          title: '建设路小吃街暴风吸入',
+          metro: '地铁 3 号线返城转 6 号线「建设北路站」',
+          cost: '¥40–55/人',
+          tip: '烤猪蹄、烤脑花、包浆豆腐、降龙爪爪、蛋烘糕、手搓冰粉。两人每样买一份分着吃，战斗力翻倍！',
+          tags: [{ t: '重度吃货', c: 'red' }]
+        },
+        {
+          id: 'd2-4',
+          time: '14:00–17:00',
+          title: '东郊记忆（情侣潮拍主战场）',
+          metro: '建设路打车约 10 分钟 / 地铁 8 号线「东郊记忆站」C口',
+          cost: '免费（咖啡约¥20）',
+          tip: '15:30–17:00 斜阳光线最出片！必拍：“成都”红砖大字墙、绿皮火车头、工业烟囱涂鸦街。戴亮色围巾或毛线帽超跳色。',
+          tags: [{ t: '情侣大片', c: 'green' }]
+        },
+        {
+          id: 'd2-5',
+          time: '17:45–20:00',
+          title: '居民区社区牛油老火锅',
+          metro: '东郊记忆周边或回玉林片区居民楼老店',
+          cost: '¥65–90/人',
+          tip: '17:00 先在美团/大众点评线上取号！必点毛肚、鸭肠、嫩牛肉、鲜鸭血、贡菜、耙鸡爪，配冰唯怡豆奶解辣。',
+          tags: [{ t: '特辣过瘾', c: 'red' }]
+        },
+        {
+          id: 'd2-6',
+          time: '20:30–22:00',
+          title: '川剧变脸 或 正规门店采耳',
+          metro: '锦江 / 太升 / 玉林商圈',
+          cost: '¥40–80/人',
+          tip: '川剧选平价老茶馆版（含盖碗茶）；采耳务必选明码标价、卫生规范的正规老店，拒绝街头流动采耳刺客。',
+          tags: [{ t: '文化体验', c: 'green' }]
+        }
+      ]
+    },
+    {
+      id: 'd3',
+      label: 'Day 3',
+      sub: '1/2 烟火',
+      title: 'Day 3 · 1月2日（周六）老成都慢生活 & 夜市微醺',
+      desc: '文殊院红墙 → 人民公园喝茶 → 宽窄/泡桐树街 → 奎星楼/抚琴夜市 → 安顺廊桥 & 小酒馆。',
+      tags: ['红墙拍照', '晒太阳喝茶', '夜市微醺'],
+      steps: [
+        {
+          id: 'd3-1',
+          time: '09:30–11:15',
+          title: '文殊院红墙拍照 + 早餐小吃',
+          metro: '地铁 1 号线「文殊院站」K口',
+          cost: '¥25/人',
+          tip: '免费入园，上午红墙人少好拍。顺路买洞子口张老二凉粉（甜水面）、严太婆锅盔、宫廷糕点桃酥拿破仑。',
+          tags: [{ t: '必拍机位', c: 'green' }, { t: '老字号', c: '' }]
+        },
+        {
+          id: 'd3-2',
+          time: '11:30–14:00',
+          title: '人民公园 · 鹤鸣茶社喝盖碗茶',
+          metro: '地铁 2 号线「人民公园站」B口',
+          cost: '¥20–35/人',
+          tip: '找竹椅晒冬日暖阳，点茉莉花茶/竹叶青嗑瓜子发呆，顺便逛相亲角感受最地道成都松弛感。',
+          tags: [{ t: '慢生活', c: 'green' }]
+        },
+        {
+          id: 'd3-3',
+          time: '14:15–16:30',
+          title: '宽窄巷子（快拍）→ 泡桐树街 / 小通巷',
+          metro: '地铁 4 号线「宽窄巷子站」B口',
+          cost: '¥20–35/人',
+          tip: '宽窄主街只拍照不买高价小吃！拐进旁边泡桐树街、小通巷、支矶石街，超多精致小店和文艺咖啡。',
+          tags: [{ t: '避坑提示', c: 'gold' }]
+        },
+        {
+          id: 'd3-4',
+          time: '17:30–19:30',
+          title: '奎星楼街 或 抚琴夜市重辣扫街',
+          metro: '宽窄步行10分到奎星楼 / 5号线「抚琴站」到夜市',
+          cost: '¥50–70/人',
+          tip: '想坐吃选奎星楼（冒节子肥肠粉、兔头、串串）；想逛市井烟火选抚琴夜市（18:00 后最热闹，烤苕皮钵钵鸡绝了）。',
+          tags: [{ t: '重度吃货', c: 'red' }]
+        },
+        {
+          id: 'd3-5',
+          time: '20:00–21:30',
+          title: '安顺廊桥 · 合江亭 · 九眼桥夜景',
+          metro: '地铁 2 号线「牛王庙站」或打车约 15 分钟',
+          cost: '免费',
+          tip: '最佳情侣机位在桥下江边步道低角度拍金光倒影，牵手背影浪漫度拉满。',
+          tags: [{ t: '情侣夜景', c: 'green' }]
+        },
+        {
+          id: 'd3-6',
+          time: '21:30–23:00',
+          title: '玉林路小酒馆 / 精酿微醺',
+          metro: '地铁 8 号线「芳草街」或打车约 12 分钟',
+          cost: '¥40–70/人',
+          tip: '不必死排网红老店，玉林西路/东路整条街都是宝藏清吧和 livehouse，听歌微醺结束浪漫一夜。',
+          tags: [{ t: '微醺氛围', c: 'red' }]
+        }
+      ]
+    },
+    {
+      id: 'd4',
+      label: 'Day 4',
+      sub: '1/3 返程',
+      title: 'Day 4 · 1月3日（周日）玉林慢逛 & 伴手礼返程',
+      desc: '睡到自然醒，逛菜市场与独立小店，鲜香回血餐温柔收尾，满载伴手礼回家。',
+      tags: ['市井菜场', '鲜香回血', '伴手礼'],
+      steps: [
+        {
+          id: 'd4-1',
+          time: '09:30–11:00',
+          title: '自然醒 & 退房寄存行李',
+          metro: '酒店前台免费寄存',
+          cost: '免费',
+          tip: '留出背包空间装牛油底料、冷吃兔和糕点。',
+          tags: [{ t: '轻松收尾', c: '' }]
+        },
+        {
+          id: 'd4-2',
+          time: '11:00–13:00',
+          title: '玉林西路 · 玉林综合菜市场 & 回血午餐',
+          metro: '地铁 8 号线「芳草街站」/ 1 号线「倪家桥站」',
+          cost: '¥35–50/人',
+          tip: '逛烟火菜市场买甜皮鸭/拌菜。午餐吃老妈蹄花汤或豆汤饭给连炫 3 天重辣的肠胃温柔回血！',
+          tags: [{ t: '鲜香回血', c: 'green' }]
+        },
+        {
+          id: 'd4-3',
+          time: '13:30–15:30',
+          title: '二选一：武侯祠红墙+锦里 / 成都博物馆',
+          metro: '武侯祠打车10分；成博在1/2号线「天府广场站」',
+          cost: '¥0–50/人',
+          tip: '晴天选武侯祠（门票¥50，红墙竹影绝美，锦里快拍不乱买）；冷雨天选成都博物馆（免费需提前预约，室内暖和超好看）。',
+          tags: [{ t: '经典打卡', c: 'green' }]
+        },
+        {
+          id: 'd4-4',
+          time: '15:30–16:30',
+          title: '菜市场/社区老店买高性价比伴手礼',
+          metro: '本地菜场熟食铺 / 红旗连锁等社区商超',
+          cost: '¥40–80/人',
+          tip: '现炒真空牛油底料（液体注意托运）、真空手撕兔/兔头、张飞牛肉、宫廷糕点，比景区礼盒便宜一半！',
+          tags: [{ t: '省钱攻略', c: 'gold' }]
+        },
+        {
+          id: 'd4-5',
+          time: '16:30+',
+          title: '从容前往机场 / 高铁站返程',
+          metro: '双流/东站预留 1.5h，天府机场预留 2.5–3h',
+          cost: '¥8–15/人',
+          tip: '优先坐地铁防晚高峰堵车。返程别太赶，到家好好休息，元气满满开启 2027！',
+          tags: [{ t: '顺利返程', c: '' }]
+        }
+      ]
+    },
+    {
+      id: 'extra',
+      label: '彩蛋',
+      sub: '可选出城',
+      title: '可选彩蛋 · 出城半日/一日替换方案',
+      desc: '如果你们体力爆棚且愿意早起出城，可以把 Day 3 或 Day 4 替换为以下任意一个。',
+      tags: ['出城备选', '高铁直达'],
+      steps: [
+        {
+          id: 'ex-1',
+          time: '备选 X · 半日/一日',
+          title: '三星堆博物馆（震撼青铜文明）',
+          metro: '成都东站高铁 18 分钟 → 广汉北站 → 打车 15 分钟',
+          cost: '门票 ¥72 + 往返约 ¥50/人',
+          tip: '元旦极抢手，必须提前 5 天抢到官方票再考虑替换！展馆室内恒温体验很棒。',
+          tags: [{ t: '极难抢票', c: 'gold' }]
+        },
+        {
+          id: 'ex-2',
+          time: '备选 Y · 一日',
+          title: '都江堰 + 南桥“蓝眼泪”夜景',
+          metro: '犀浦站城际列车约 20 分钟 → 离堆公园站',
+          cost: '门票 ¥80 + 往返约 ¥25/人',
+          tip: '白天逛古水利工程和灌县古城，19:00 左右南桥亮灯后的蓝绿色江水巨出片！但冬季江风大更冷，注意保暖。',
+          tags: [{ t: '浪漫夜景', c: 'green' }]
+        }
+      ]
+    }
+  ];
+
+  var FOODS = [
+    { id: 'f1', name: '红油冒烤鸭', area: '春熙望平', spice: '麻辣过瘾', price: '¥30–45', desc: '半只烤鸭泡进红油冒菜汤底，加方便面和毛肚吸汁一绝。' },
+    { id: 'f2', name: '自贡盐帮菜（鲜锅兔/蛙）', area: '春熙望平', spice: '特辣挑战', price: '¥60–80', desc: '成都吃辣天花板，小米辣仔姜爆炒嫩兔，配冰豆奶超上头。' },
+    { id: 'f3', name: '香香巷串串 / 干锅', area: '春熙望平', spice: '麻辣过瘾', price: '¥50–70', desc: '霓虹窄巷夜景氛围好，拍完猛追湾滨河路顺路炫。' },
+    { id: 'f4', name: '手搓红糖醪糟冰粉', area: '春熙望平', spice: '鲜香回血', price: '¥8–15', desc: '重辣救星，认准带小气泡的手搓冰粉+糍粑小汤圆。' },
+    { id: 'f5', name: '蛋烘糕（双拼口味）', area: '春熙望平', spice: '鲜香回血', price: '¥6–12', desc: '必冲奶油肉松 + 怪味牛肉/麻辣土豆丝一甜一咸绝配。' },
+
+    { id: 'f6', name: '建设路烤猪蹄', area: '建设东郊', spice: '麻辣过瘾', price: '¥18–25', desc: '外焦里糯裹满干碟辣椒面，两人分一个刚合适。' },
+    { id: 'f7', name: '碳烤脑花', area: '建设东郊', spice: '特辣挑战', price: '¥15–22', desc: '绵密滑嫩无腥味，泡椒折耳根盖满（不吃折耳根提前说）。' },
+    { id: 'f8', name: '包浆豆腐', area: '建设东郊', spice: '麻辣过瘾', price: '¥12–18', desc: '一口爆浆配红油折耳根辣椒面，建设路排队王。' },
+    { id: 'f9', name: '降龙爪爪 / 卤鸡脚', area: '建设东郊', spice: '麻辣过瘾', price: '¥15–22', desc: '软烂一抿脱骨，逛东郊记忆路上边走边啃。' },
+    { id: 'f10', name: '居民区社区牛油老火锅', area: '建设东郊', spice: '特辣挑战', price: '¥65–90', desc: '认准老式全红油铁锅！必点鲜毛肚、鸭肠、嫩牛肉、贡菜、耙鸡爪。' },
+
+    { id: 'f11', name: '洞子口甜水面', area: '宽窄奎星楼', spice: '麻辣过瘾', price: '¥10–15', desc: '筷子粗筋道面条裹满甜辣复制酱油和芝麻酱。' },
+    { id: 'f12', name: '黄凉粉 / 旋子凉粉', area: '宽窄奎星楼', spice: '麻辣过瘾', price: '¥8–14', desc: '豆香滑爽配红油辣子，文殊院旁早餐灵魂。' },
+    { id: 'f13', name: '宫廷糕点（桃酥/拿破仑）', area: '宽窄奎星楼', spice: '鲜香回血', price: '¥15–25', desc: '现烤拿破仑和椒盐桃酥，早饭和伴手礼两相宜。' },
+    { id: 'f14', name: '冒节子肥肠粉 + 锅盔', area: '宽窄奎星楼', spice: '麻辣过瘾', price: '¥18–28', desc: '一定要加冒节子，再拿军屯锅盔泡红油汤！' },
+    { id: 'f15', name: '麻辣兔头 / 五香兔头', area: '宽窄奎星楼', spice: '特辣挑战', price: '¥12–18/个', desc: '建议先买 1 麻辣 + 1 五香两人分着解锁。' },
+    { id: 'f16', name: '抚琴夜市钵钵鸡 & 烤苕皮', area: '宽窄奎星楼', spice: '麻辣过瘾', price: '¥30–45', desc: '18:00 后最热闹，冷浸串串 + 糯唧唧泡椒肉末烤苕皮。' },
+    { id: 'f17', name: '冰醉豆花', area: '宽窄奎星楼', spice: '鲜香回血', price: '¥10–16', desc: '奎星楼街解辣神器，嫩豆花配醪糟玫瑰糖水。' },
+
+    { id: 'f18', name: '玉林冷锅串串', area: '玉林九眼桥', spice: '麻辣过瘾', price: '¥45–65', desc: '数签签配干碟+香油碟，宵夜江湖C位。' },
+    { id: 'f19', name: '乐山甜皮鸭（菜场现斩）', area: '玉林九眼桥', spice: '鲜香回血', price: '¥25–38', desc: '玉林综合市场买半只外脆里嫩，回酒店配酒超爽。' },
+    { id: 'f20', name: '老妈蹄花汤', area: '玉林九眼桥', spice: '鲜香回血', price: '¥30–45', desc: '奶白芸豆猪蹄汤蘸秘制红油碟，重辣后温柔回血神器！' },
+    { id: 'f21', name: '鲜烧牛肉面 + 豆汤饭', area: '玉林九眼桥', spice: '鲜香回血', price: '¥18–28', desc: '本地人最爱早餐/收尾餐，豆汤浓稠暖胃。' },
+    { id: 'f22', name: '蘸水肥肠 / 脑花面', area: '玉林九眼桥', spice: '特辣挑战', price: '¥22–32', desc: '浓郁肉臊+整颗脑花+重辣红油，重口吃货必打卡。' }
+  ];
+
+  var STAY_AREAS = [
+    {
+      name: '① 玉林 / 倪家桥 / 省体育馆',
+      badge: '综合首推',
+      price: '¥240–340 / 晚',
+      metro: '1 / 3 / 8 号线三线枢纽',
+      pros: '1 号线直达天府双塔跨年，3 号线直达熊猫基地，8 号线直达东郊记忆；楼下全是夜宵和小酒馆，元旦溢价低于春熙路。',
+      tip: '周边老小区多，选开业 3 年内的连锁或翻新精品店（全季/亚朵轻居/桔子/如家商旅同档）。',
+      recommend: true
+    },
+    {
+      name: '② 望平街 / 红星桥 / 太升南路',
+      badge: '情侣夜景',
+      price: '¥280–360 / 晚',
+      metro: '3 / 4 号线',
+      pros: '紧邻猛追湾滨河路、339 电视塔、太古里，晚上逛街拍完夜景直接步行回酒店，仪式感满满。',
+      tip: '跨年夜房源紧俏，尽早锁可免费取消房型。',
+      recommend: false
+    },
+    {
+      name: '③ 通惠门 / 宽窄外围 / 抚琴',
+      badge: '极致吃货',
+      price: '¥230–320 / 晚',
+      metro: '2 / 4 / 5 号线',
+      pros: '步行直达奎星楼街、抚琴夜市、人民公园，老成都烟火气最浓，居民楼平价苍蝇馆子扎堆。',
+      tip: '去天府双塔跨年和东郊记忆通勤约 30–40 分钟地铁。',
+      recommend: false
+    }
+  ];
+
+  var STAY_CHECKLIST = [
+    { id: 'sc-1', text: '距地铁口 ≤ 500 米（步行 5–8 分钟内）', sub: '成都冬夜湿冷、元旦打车难，近地铁最幸福' },
+    { id: 'sc-2', text: '翻看近期差评确认「空调制热 / 暖气」给力', sub: '成都大多无集中供暖，看有没有电热毯或地暖' },
+    { id: 'sc-3', text: '确认隔音与楼层（避开临街低楼层）', sub: '跨年和节假日夜归人多，保证睡眠质量' },
+    { id: 'sc-4', text: '避开无电梯老破小民宿', sub: '拎行李爬楼累且保温水压弱，优先规范连锁/精品店' },
+    { id: 'sc-5', text: '核对 12/31 当晚价格与免费退改截止时间', sub: '防止跨年夜临时加价纠纷' }
+  ];
+
+  var CHECKLIST_GROUPS = [
+    {
+      title: '🔥 今日必办（12/29 立刻搞定）',
+      items: [
+        { id: 'cl-1', text: '微信「成都大熊猫繁育研究基地」抢 1/1 上午票', sub: '冬季 08:00–12:00，提前 14 天放票，实名制' },
+        { id: 'cl-2', text: '锁定 3 晚可免费取消的地铁沿线酒店', sub: '双人房 ¥230–360/晚，优先玉林/倪家桥片区' },
+        { id: 'cl-3', text: '（可选）微信预约「成都博物馆」1/3 下午场', sub: '免费但元旦余票紧' },
+        { id: 'cl-4', text: '提前安排好节前工作与提醒', sub: '跨年夜放下手机杂事，安心陪她倒数' }
+      ]
+    },
+    {
+      title: '🎒 证件与电子必备',
+      items: [
+        { id: 'cl-5', text: '两人身份证原件（刷熊猫/酒店/高铁）', sub: '' },
+        { id: 'cl-6', text: '下载「成都地铁 App」或开乘车码', sub: '' },
+        { id: 'cl-7', text: '大容量充电宝 + 快充线', sub: '低温掉电快 + 跨年拍照录视频刚需' },
+        { id: 'cl-8', text: '学生证等优惠证件（如有）', sub: '' }
+      ]
+    },
+    {
+      title: '🧣 湿冷跨年保暖 & 穿搭',
+      items: [
+        { id: 'cl-9', text: '最厚防风羽绒服 + 保暖内衣 + 毛衣', sub: '3°C–10°C 湿冷体感钻风' },
+        { id: 'cl-10', text: '亮色围巾 / 毛线帽 / 手套', sub: '保暖又在红墙和红砖墙超级出片！' },
+        { id: 'cl-11', text: '暖宝宝（身贴 + 足贴多备几片）', sub: '跨年夜室外站 2–3 小时救命神器' },
+        { id: 'cl-12', text: '底厚防滑运动鞋 + 保温杯 + 折叠伞', sub: '日均 1.5–2 万步，偶有冬雨' }
+      ]
+    },
+    {
+      title: '💊 重辣护胃急救包',
+      items: [
+        { id: 'cl-13', text: '蒙脱石散 / 黄连素 / 肠胃药', sub: '连炫 4 天特辣的定心丸' },
+        { id: 'cl-14', text: '湿纸巾 & 便携纸巾多带', sub: '啃兔头、猪蹄、吃火锅刚需' },
+        { id: 'cl-15', text: '润唇膏 + 护手霜 + 创可贴', sub: '' }
+      ]
+    }
+  ];
+
+  var PITFALLS = [
+    '<strong>双塔跨年无官方收费票：</strong>交子大道全开放免费，网传“内场倒数/高价观景位”一律是骗子或溢价套餐。',
+    '<strong>宽窄巷子 & 锦里只拍照少吃：</strong>主街小吃普遍贵且一般，去旁边的奎星楼街、抚琴夜市、建设路、玉林吃。',
+    '<strong>拒绝街头流动采耳：</strong>隐形加价和卫生隐患重，想体验选门店明码标价的正规老店。',
+    '<strong>别信“熊猫快速通道”：</strong>只有官方小程序与授权平台实名票，其他全是黄牛坑。',
+    '<strong>景区文创看准正版：</strong>路边摊花花玩偶多为仿品，正版认准基地官方商店。',
+    '<strong>拒乘黑车 & 车站拉客住宿：</strong>下高铁/机场按指示牌直接坐地铁。',
+    '<strong>火锅提前线上取号：</strong>元旦 18:30–20:30 现场排队动辄 1.5–3 小时，提前 1–2 小时手机拿号省大把时间。'
+  ];
+
+  var BUDGET_PLANS = {
+    compact: [
+      { label: '住宿（3 晚均摊，双人房 ¥240/晚）', val: 360 },
+      { label: '正餐 + 小吃 + 夜宵', val: 400 },
+      { label: '市内交通（地铁为主）', val: 70 },
+      { label: '门票 & 体验（熊猫¥55+茶社¥25）', val: 80 },
+      { label: '本地伴手礼（菜场直采）', val: 40 }
+    ],
+    comfort: [
+      { label: '住宿（3 晚均摊，双人房 ¥347/晚）', val: 520 },
+      { label: '正餐 + 小吃 + 夜宵酒馆', val: 580 },
+      { label: '市内交通（地铁 + 适量打车）', val: 100 },
+      { label: '门票 & 体验（+观光车/川剧或采耳）', val: 120 },
+      { label: '本地伴手礼', val: 80 }
+    ]
+  };
+
+  function defaultState() {
+    return {
+      activeTab: 'itinerary',
+      activeDay: 'd1',
+      foodArea: '全部',
+      foodSpice: '全部',
+      budgetPlan: 'compact',
+      doneSteps: {},
+      doneFoods: {},
+      doneChecks: {},
+      expenses: []
+    };
+  }
+
+  function loadState() {
+    try {
+      var raw = window.localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        var parsed = JSON.parse(raw);
+        var base = defaultState();
+        for (var k in base) {
+          if (Object.prototype.hasOwnProperty.call(parsed, k)) {
+            base[k] = parsed[k];
+          }
+        }
+        return base;
+      }
+    } catch (e) {
+      if (memoryFallback) return memoryFallback;
+    }
+    return defaultState();
+  }
+
+  var state = loadState();
+
+  function saveState() {
+    memoryFallback = state;
+    try {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (e) {
+      // iOS private mode / strict file:// fallback silently uses memory
+    }
+  }
+
+  function toast(msg) {
+    var el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function () {
+      el.classList.remove('show');
+    }, 2200);
+  }
+
+  function copyText(text, successMsg) {
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      ta.style.top = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      if (ok) toast(successMsg);
+      else toast('请长按文本框手动复制');
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        toast(successMsg);
+      }, fallback);
+    } else {
+      fallback();
+    }
+  }
+
+  function escapeHtml(s) {
+    return String(s)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function renderStats() {
+    var totalSteps = 0;
+    var doneSteps = 0;
+    DAYS.forEach(function (d) {
+      if (d.id === 'extra') return;
+      d.steps.forEach(function (s) {
+        totalSteps += 1;
+        if (state.doneSteps[s.id]) doneSteps += 1;
+      });
+    });
+
+    var totalFoods = FOODS.length;
+    var doneFoods = 0;
+    FOODS.forEach(function (f) {
+      if (state.doneFoods[f.id]) doneFoods += 1;
+    });
+
+    var totalMoney = 0;
+    state.expenses.forEach(function (ex) {
+      totalMoney += Number(ex.amount) || 0;
+    });
+    var perPerson = totalMoney / 2;
+
+    document.getElementById('statSteps').textContent = doneSteps + '/' + totalSteps;
+    document.getElementById('statFoods').textContent = doneFoods + '/' + totalFoods;
+    document.getElementById('statPerPerson').textContent = '¥' + Math.round(perPerson);
+
+    var pct = totalSteps ? Math.round((doneSteps / totalSteps) * 100) : 0;
+    document.getElementById('heroProgressFill').style.width = pct + '%';
+  }
+
+  function renderTabs() {
+    var btns = document.querySelectorAll('.tab-btn');
+    btns.forEach(function (btn) {
+      btn.classList.toggle('active', btn.dataset.tab === state.activeTab);
+    });
+    document.querySelectorAll('.pane').forEach(function (pane) {
+      pane.classList.toggle('active', pane.id === 'pane-' + state.activeTab);
+    });
+  }
+
+  function renderItinerary() {
+    var dayTabs = document.getElementById('dayTabs');
+    dayTabs.innerHTML = DAYS.map(function (d) {
+      var active = d.id === state.activeDay ? ' active' : '';
+      return '<button class="pill' + active + '" data-day="' + d.id + '" type="button">' + escapeHtml(d.label) + ' · ' + escapeHtml(d.sub) + '</button>';
+    }).join('');
+
+    var current = DAYS.find(function (d) { return d.id === state.activeDay; }) || DAYS[0];
+    document.getElementById('dayBannerContainer').innerHTML =
+      '<div class="day-banner">' +
+      '<h2>' + escapeHtml(current.title) + '</h2>' +
+      '<p>' + escapeHtml(current.desc) + '</p>' +
+      '<div class="day-meta">' +
+      current.tags.map(function (t) { return '<span class="tag red">' + escapeHtml(t) + '</span>'; }).join('') +
+      '</div></div>';
+
+    document.getElementById('timelineContainer').innerHTML = current.steps.map(function (s) {
+      var done = !!state.doneSteps[s.id];
+      var tagsHtml = (s.tags || []).map(function (t) {
+        return '<span class="tag ' + escapeHtml(t.c) + '">' + escapeHtml(t.t) + '</span>';
+      }).join('');
+      return '' +
+        '<article class="step-card' + (done ? ' done' : '') + '" data-step-id="' + s.id + '">' +
+        '  <div class="check-btn" aria-hidden="true">' + CHECK_ICON + '</div>' +
+        '  <div class="step-body">' +
+        '    <div class="step-time-row">' +
+        '      <span class="step-time">' + escapeHtml(s.time) + '</span>' +
+        '      <span class="step-cost">' + escapeHtml(s.cost) + '</span>' +
+        '    </div>' +
+        '    <div class="step-title">' + escapeHtml(s.title) + '</div>' +
+        '    <div class="step-metro">🚇 ' + escapeHtml(s.metro) + '</div>' +
+        '    <div class="step-tip">' + escapeHtml(s.tip) + '</div>' +
+        '    <div class="step-tags">' + tagsHtml + '</div>' +
+        '  </div>' +
+        '</article>';
+    }).join('');
+  }
+
+  function renderFood() {
+    var areas = ['全部', '春熙望平', '建设东郊', '宽窄奎星楼', '玉林九眼桥'];
+    var spices = ['全部', '鲜香回血', '麻辣过瘾', '特辣挑战'];
+
+    document.getElementById('areaFilters').innerHTML = areas.map(function (a) {
+      return '<button class="pill' + (state.foodArea === a ? ' active' : '') + '" data-area="' + a + '" type="button">' + a + '</button>';
+    }).join('');
+
+    document.getElementById('spiceFilters').innerHTML = spices.map(function (sp) {
+      return '<button class="pill green' + (state.foodSpice === sp ? ' active' : '') + '" data-spice="' + sp + '" type="button">' + sp + '</button>';
+    }).join('');
+
+    var list = FOODS.filter(function (f) {
+      var okArea = state.foodArea === '全部' || f.area === state.foodArea;
+      var okSpice = state.foodSpice === '全部' || f.spice === state.foodSpice;
+      return okArea && okSpice;
+    });
+
+    document.getElementById('foodCountText').textContent = '共 ' + list.length + ' 道推荐（点卡片勾「已炫完」）';
+
+    if (!list.length) {
+      document.getElementById('foodContainer').innerHTML = '<div class="empty-state">当前筛选条件下没有菜品，换个片区或辣度试试～</div>';
+      return;
+    }
+
+    document.getElementById('foodContainer').innerHTML = list.map(function (f) {
+      var done = !!state.doneFoods[f.id];
+      var sc = f.spice === '特辣挑战' ? 'red' : (f.spice === '鲜香回血' ? 'green' : 'gold');
+      return '' +
+        '<article class="food-card' + (done ? ' done' : '') + '" data-food-id="' + f.id + '">' +
+        '  <div class="check-btn" aria-hidden="true">' + CHECK_ICON + '</div>' +
+        '  <div class="step-body">' +
+        '    <div class="food-head">' +
+        '      <div class="food-name">' + escapeHtml(f.name) + '</div>' +
+        '      <div class="food-price">' + escapeHtml(f.price) + '</div>' +
+        '    </div>' +
+        '    <div class="food-desc">' + escapeHtml(f.desc) + '</div>' +
+        '    <div class="food-tags">' +
+        '      <span class="tag ' + sc + '">' + (f.spice === '特辣挑战' ? '🌶🌶🌶 ' : f.spice === '麻辣过瘾' ? '🌶🌶 ' : '🧊 ') + escapeHtml(f.spice) + '</span>' +
+        '      <span class="tag">' + escapeHtml(f.area) + '</span>' +
+        '    </div>' +
+        '  </div>' +
+        '</article>';
+    }).join('');
+  }
+
+  function renderStay() {
+    document.getElementById('stayAreasContainer').innerHTML = STAY_AREAS.map(function (a) {
+      return '' +
+        '<div class="stay-card' + (a.recommend ? ' recommend' : '') + '">' +
+        '  <div class="stay-head">' +
+        '    <div>' +
+        '      <div class="stay-name">' + escapeHtml(a.name) + '</div>' +
+        '      <span class="tag ' + (a.recommend ? 'red' : 'green') + '" style="margin-top:4px;">' + escapeHtml(a.badge) + '</span>' +
+        '    </div>' +
+        '    <div class="stay-price">' + escapeHtml(a.price) + '</div>' +
+        '  </div>' +
+        '  <div class="stay-line"><strong>地铁：</strong>' + escapeHtml(a.metro) + '</div>' +
+        '  <div class="stay-line"><strong>亮点：</strong>' + escapeHtml(a.pros) + '</div>' +
+        '  <div class="stay-line"><strong>注意：</strong>' + escapeHtml(a.tip) + '</div>' +
+        '</div>';
+    }).join('');
+
+    document.getElementById('stayChecklistContainer').innerHTML =
+      '<div class="check-group-title"><span>订房逐条核对</span><span>' +
+      STAY_CHECKLIST.filter(function (i) { return state.doneChecks[i.id]; }).length + '/' + STAY_CHECKLIST.length +
+      '</span></div>' +
+      STAY_CHECKLIST.map(function (item) {
+        var done = !!state.doneChecks[item.id];
+        return '' +
+          '<div class="check-row' + (done ? ' done' : '') + '" data-check-id="' + item.id + '">' +
+          '  <div class="check-btn" aria-hidden="true">' + CHECK_ICON + '</div>' +
+          '  <div><div class="check-text">' + escapeHtml(item.text) + '</div>' +
+          (item.sub ? '<div class="check-sub">' + escapeHtml(item.sub) + '</div>' : '') +
+          '  </div>' +
+          '</div>';
+      }).join('');
+  }
+
+  function renderChecklists() {
+    document.getElementById('checklistGroupsContainer').innerHTML = CHECKLIST_GROUPS.map(function (g) {
+      var doneCount = g.items.filter(function (i) { return state.doneChecks[i.id]; }).length;
+      return '' +
+        '<div class="check-group">' +
+        '  <div class="check-group-title"><span>' + escapeHtml(g.title) + '</span><span>' + doneCount + '/' + g.items.length + '</span></div>' +
+        g.items.map(function (item) {
+          var done = !!state.doneChecks[item.id];
+          return '' +
+            '<div class="check-row' + (done ? ' done' : '') + '" data-check-id="' + item.id + '">' +
+            '  <div class="check-btn" aria-hidden="true">' + CHECK_ICON + '</div>' +
+            '  <div><div class="check-text">' + escapeHtml(item.text) + '</div>' +
+            (item.sub ? '<div class="check-sub">' + escapeHtml(item.sub) + '</div>' : '') +
+            '  </div>' +
+            '</div>';
+        }).join('') +
+        '</div>';
+    }).join('');
+
+    document.getElementById('pitfallContainer').innerHTML = PITFALLS.map(function (p, idx) {
+      return '<div class="pitfall-item">' + (idx + 1) + '. ' + p + '</div>';
+    }).join('');
+  }
+
+  function renderBudget() {
+    var total = 0;
+    state.expenses.forEach(function (ex) { total += Number(ex.amount) || 0; });
+    var per = total / 2;
+
+    document.getElementById('budgetTotalVal').textContent = '¥' + (Math.round(total * 100) / 100);
+    var perEl = document.getElementById('budgetPerVal');
+    perEl.textContent = '¥' + (Math.round(per * 100) / 100);
+
+    var fill = document.getElementById('budgetMeterFill');
+    var pct = Math.min(100, Math.round((per / 1500) * 100));
+    fill.style.width = pct + '%';
+
+    perEl.classList.remove('ok', 'warn', 'over');
+    var statusText = document.getElementById('budgetStatusText');
+    if (per > 1500) {
+      perEl.classList.add('over');
+      fill.style.background = '#C83E2B';
+      statusText.textContent = '已超预算 ¥' + Math.round(per - 1500) + '/人，后面顿顿省点吃～';
+    } else if (per > 1250) {
+      perEl.classList.add('warn');
+      fill.style.background = '#D98A2B';
+      statusText.textContent = '接近预算上限，剩 ¥' + Math.round(1500 - per) + '/人';
+    } else {
+      perEl.classList.add('ok');
+      fill.style.background = '#2A6F5B';
+      statusText.textContent = '预算控制很稳！剩 ¥' + Math.round(1500 - per) + '/人';
+    }
+
+    document.querySelectorAll('.plan-btn').forEach(function (b) {
+      b.classList.toggle('active', b.dataset.plan === state.budgetPlan);
+    });
+
+    var rows = BUDGET_PLANS[state.budgetPlan] || BUDGET_PLANS.compact;
+    var sum = rows.reduce(function (acc, r) { return acc + r.val; }, 0);
+    document.getElementById('refBudgetTable').innerHTML =
+      rows.map(function (r) {
+        return '<div class="ref-row"><span>' + escapeHtml(r.label) + '</span><strong>¥' + r.val + ' / 人</strong></div>';
+      }).join('') +
+      '<div class="ref-row total"><span>参考合计（双人 ¥' + (sum * 2) + '）</span><span style="color:var(--red);">¥' + sum + ' / 人</span></div>';
+
+    var listEl = document.getElementById('expenseList');
+    if (!state.expenses.length) {
+      listEl.innerHTML = '<div class="empty-state">还没有记录花销，买完第一顿冒烤鸭就记下来吧～</div>';
+      return;
+    }
+
+    listEl.innerHTML = state.expenses.slice().reverse().map(function (ex) {
+      return '' +
+        '<div class="expense-item">' +
+        '  <div class="expense-info">' +
+        '    <div class="expense-title">' + escapeHtml(ex.note || ex.category) + '</div>' +
+        '    <div class="expense-meta">' + escapeHtml(ex.category) + ' · ' + escapeHtml(ex.time) + ' · 人均 ¥' + (Math.round((ex.amount / 2) * 100) / 100) + '</div>' +
+        '  </div>' +
+        '  <div class="expense-right">' +
+        '    <span class="expense-amt">¥' + (Math.round(ex.amount * 100) / 100) + '</span>' +
+        '    <button class="del-btn" data-del-id="' + ex.id + '" type="button" aria-label="删除">×</button>' +
+        '  </div>' +
+        '</div>';
+    }).join('');
+  }
+
+  function renderAll() {
+    renderTabs();
+    renderStats();
+    renderItinerary();
+    renderFood();
+    renderStay();
+    renderChecklists();
+    renderBudget();
+  }
+
+  function buildWechatSummary() {
+    return [
+      '🐼 成都元旦 4天3晚 · 情侣吃货拍照行程',
+      '📅 12/31（周四）— 1/3（周日）｜人均 ¥800–1500',
+      '',
+      '🔥 今日(12/29)先抢1/1上午熊猫票 + 锁玉林/倪家桥地铁酒店！',
+      '',
+      '【Day 1 · 12/31 跨年】',
+      '春熙路/IFS爬墙熊猫 → 太古里/大慈寺 → 望平街&香香巷(冒烤鸭) → 跨年倒数(A:天府双塔巨幕灯光秀免费 / B:东郊记忆或九眼桥小酒馆)',
+      '',
+      '【Day 2 · 1/1 熊猫暴走】',
+      '熊猫基地(早08:00进，南门冲花花/西门轻松拍小熊猫) → 建设路小吃街(烤猪蹄/脑花/包浆豆腐) → 东郊记忆红砖大字墙 → 社区老火锅 → 川剧/正规采耳',
+      '',
+      '【Day 3 · 1/2 烟火微醺】',
+      '文殊院红墙+甜水面锅盔 → 人民公园鹤鸣茶社 → 宽窄快拍+泡桐树街/小通巷 → 奎星楼街或抚琴夜市 → 安顺廊桥夜景 → 玉林路小酒馆',
+      '',
+      '【Day 4 · 1/3 慢逛返程】',
+      '玉林西路/菜市场+老妈蹄花回血 → 武侯祠红墙或成都博物馆 → 菜市场买底料/冷吃兔/宫廷糕点 → 返程',
+      '',
+      '🧣 提醒：成都3–10°C湿冷，羽绒服+亮色围巾+暖宝宝+肠胃药必带！'
+    ].join('\n');
+  }
+
+  function encodeSyncCode() {
+    var payload = {
+      doneSteps: state.doneSteps,
+      doneFoods: state.doneFoods,
+      doneChecks: state.doneChecks,
+      expenses: state.expenses,
+      budgetPlan: state.budgetPlan
+    };
+    var json = JSON.stringify(payload);
+    var bytes = new TextEncoder().encode(json);
+    var bin = '';
+    for (var i = 0; i < bytes.length; i++) {
+      bin += String.fromCharCode(bytes[i]);
+    }
+    return 'CD2027:' + btoa(bin);
+  }
+
+  function decodeSyncCode(code) {
+    var clean = String(code || '').trim();
+    if (clean.indexOf('CD2027:') !== 0) {
+      throw new Error('格式不正确，应以 CD2027: 开头');
+    }
+    var bin = atob(clean.slice(7));
+    var bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) {
+      bytes[i] = bin.charCodeAt(i);
+    }
+    var json = new TextDecoder().decode(bytes);
+    return JSON.parse(json);
+  }
+
+  /* Event Delegation */
+  document.addEventListener('click', function (e) {
+    var tabBtn = e.target.closest('.tab-btn');
+    if (tabBtn) {
+      state.activeTab = tabBtn.dataset.tab;
+      saveState();
+      renderTabs();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+
+    var dayPill = e.target.closest('[data-day]');
+    if (dayPill) {
+      state.activeDay = dayPill.dataset.day;
+      saveState();
+      renderItinerary();
+      return;
+    }
+
+    var stepCard = e.target.closest('[data-step-id]');
+    if (stepCard) {
+      var sid = stepCard.dataset.stepId;
+      state.doneSteps[sid] = !state.doneSteps[sid];
+      if (!state.doneSteps[sid]) delete state.doneSteps[sid];
+      saveState();
+      renderItinerary();
+      renderStats();
+      return;
+    }
+
+    var areaPill = e.target.closest('[data-area]');
+    if (areaPill) {
+      state.foodArea = areaPill.dataset.area;
+      saveState();
+      renderFood();
+      return;
+    }
+
+    var spicePill = e.target.closest('[data-spice]');
+    if (spicePill) {
+      state.foodSpice = spicePill.dataset.spice;
+      saveState();
+      renderFood();
+      return;
+    }
+
+    var foodCard = e.target.closest('[data-food-id]');
+    if (foodCard) {
+      var fid = foodCard.dataset.foodId;
+      state.doneFoods[fid] = !state.doneFoods[fid];
+      if (!state.doneFoods[fid]) delete state.doneFoods[fid];
+      saveState();
+      renderFood();
+      renderStats();
+      return;
+    }
+
+    var checkRow = e.target.closest('[data-check-id]');
+    if (checkRow) {
+      var cid = checkRow.dataset.checkId;
+      state.doneChecks[cid] = !state.doneChecks[cid];
+      if (!state.doneChecks[cid]) delete state.doneChecks[cid];
+      saveState();
+      renderStay();
+      renderChecklists();
+      return;
+    }
+
+    var planBtn = e.target.closest('.plan-btn');
+    if (planBtn) {
+      state.budgetPlan = planBtn.dataset.plan;
+      saveState();
+      renderBudget();
+      return;
+    }
+
+    var delBtn = e.target.closest('[data-del-id]');
+    if (delBtn) {
+      var did = delBtn.dataset.delId;
+      state.expenses = state.expenses.filter(function (ex) { return ex.id !== did; });
+      saveState();
+      renderBudget();
+      renderStats();
+      toast('已删除该笔记录');
+      return;
+    }
+  });
+
+  document.getElementById('copySummaryBtn').addEventListener('click', function () {
+    copyText(buildWechatSummary(), '已复制微信精简版，快去发给她吧 ❤️');
+  });
+
+  document.getElementById('addExpenseBtn').addEventListener('click', function () {
+    var cat = document.getElementById('expCategory').value;
+    var amtRaw = document.getElementById('expAmount').value;
+    var note = document.getElementById('expNote').value.trim();
+    var amt = parseFloat(amtRaw);
+    if (!amt || amt <= 0) {
+      toast('请输入大于 0 的双人总金额');
+      return;
+    }
+    var now = new Date();
+    var mm = now.getMonth() + 1;
+    var dd = now.getDate();
+    var hh = String(now.getHours()).padStart(2, '0');
+    var mi = String(now.getMinutes()).padStart(2, '0');
+    state.expenses.push({
+      id: 'ex-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
+      category: cat,
+      amount: Math.round(amt * 100) / 100,
+      note: note,
+      time: mm + '/' + dd + ' ' + hh + ':' + mi
+    });
+    document.getElementById('expAmount').value = '';
+    document.getElementById('expNote').value = '';
+    saveState();
+    renderBudget();
+    renderStats();
+    toast('已记账 ¥' + amt.toFixed(2) + '（人均 ¥' + (amt / 2).toFixed(2) + '）');
+  });
+
+  document.getElementById('exportCodeBtn').addEventListener('click', function () {
+    try {
+      var code = encodeSyncCode();
+      document.getElementById('syncTextarea').value = code;
+      copyText(code, '已生成并复制同步码，微信发给对方即可！');
+    } catch (e) {
+      toast('生成失败：' + e.message);
+    }
+  });
+
+  document.getElementById('importCodeBtn').addEventListener('click', function () {
+    var raw = document.getElementById('syncTextarea').value;
+    if (!raw.trim()) {
+      toast('请先粘贴对方发来的同步码');
+      return;
+    }
+    try {
+      var data = decodeSyncCode(raw);
+      if (data.doneSteps && typeof data.doneSteps === 'object') state.doneSteps = data.doneSteps;
+      if (data.doneFoods && typeof data.doneFoods === 'object') state.doneFoods = data.doneFoods;
+      if (data.doneChecks && typeof data.doneChecks === 'object') state.doneChecks = data.doneChecks;
+      if (Array.isArray(data.expenses)) state.expenses = data.expenses;
+      if (data.budgetPlan === 'compact' || data.budgetPlan === 'comfort') state.budgetPlan = data.budgetPlan;
+      saveState();
+      renderAll();
+      toast('同步成功！两人进度已更新 ❤️');
+    } catch (e) {
+      toast('同步码无效，请完整复制粘贴');
+    }
+  });
+
+  document.getElementById('resetAllBtn').addEventListener('click', function () {
+    if (!window.confirm('确定清空本机所有打卡记录和记账明细吗？')) return;
+    state = defaultState();
+    saveState();
+    document.getElementById('syncTextarea').value = '';
+    renderAll();
+    toast('已重置全部本地记录');
+  });
+
+  renderAll();
+})();
+</script>
+</body>
+</html>
